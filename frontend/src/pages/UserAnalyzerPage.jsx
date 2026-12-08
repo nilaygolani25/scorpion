@@ -16,6 +16,7 @@ import { ScorpionTitle } from "../components/ScorpionTitle";
 import { ScorpionBackgroundStage } from "../components/ScorpionWatermark";
 import {
   analyzeUserChart,
+  apiUrl,
   clearAnalysisHistory,
   deleteAnalysisHistoryItem,
   fetchAnalysisHistory,
@@ -544,7 +545,7 @@ export default function UserAnalyzerPage() {
                       <div className="gallery-grid">
                         {(result.matched_refs?.CALL || []).map((ref) => (
                           <div key={ref.id} className="pattern-thumb-card">
-                            <img src={ref.image_url} alt={ref.filename} />
+                            <img src={apiUrl(ref.image_url)} alt={ref.filename} />
                             <div className="pattern-thumb-body">
                               <span className="pill pill-call" style={{ alignSelf: "flex-start" }}>
                                 {ref.similarity_pct}% Match
@@ -564,7 +565,7 @@ export default function UserAnalyzerPage() {
                       <div className="gallery-grid">
                         {(result.matched_refs?.PUT || []).map((ref) => (
                           <div key={ref.id} className="pattern-thumb-card">
-                            <img src={ref.image_url} alt={ref.filename} />
+                            <img src={apiUrl(ref.image_url)} alt={ref.filename} />
                             <div className="pattern-thumb-body">
                               <span className="pill pill-put" style={{ alignSelf: "flex-start" }}>
                                 {ref.similarity_pct}% Match

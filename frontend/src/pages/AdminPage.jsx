@@ -14,6 +14,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import {
+  apiUrl,
   deleteReferencePattern,
   fetchAdminPatterns,
   fetchAdminStatus,
@@ -166,7 +167,7 @@ function SideUploadPanel({ side, patterns, onUploaded, onDelete, onMoveSide, dis
       <div className="gallery-grid" style={{ marginTop: "1.15rem", maxHeight: "460px", overflowY: "auto" }}>
         {patterns.map((p) => (
           <div key={p.id} className="pattern-thumb-card">
-            <img src={p.image_url} alt={p.filename} loading="lazy" />
+            <img src={apiUrl(p.image_url)} alt={p.filename} loading="lazy" />
             <div className="pattern-thumb-body">
               <div style={{ fontSize: "0.75rem", fontWeight: 600, wordBreak: "break-word" }}>{p.filename}</div>
               <div style={{ fontSize: "0.72rem", color: "var(--text-sub)", lineHeight: 1.35, flex: 1 }}>

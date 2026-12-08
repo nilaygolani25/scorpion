@@ -1,4 +1,11 @@
 const TOKEN_KEY = "scorpian_admin_token";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
+export function apiUrl(path) {
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || "";
@@ -23,7 +30,7 @@ async function parseJsonOrThrow(res) {
 }
 
 export async function loginAdmin(username, password) {
-  const res = await fetch("/api/auth/login", {
+  const res = await fetch(apiUrl("/api/auth/login"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username, password }),
@@ -34,14 +41,14 @@ export async function loginAdmin(username, password) {
 }
 
 export async function fetchAdminStatus() {
-  const res = await fetch("/api/admin/status", {
+  const res = await fetch(apiUrl("/api/admin/status"), {
     headers: { Authorization: `Bearer ${getStoredToken()}` },
   });
   return parseJsonOrThrow(res);
 }
 
 export async function saveGeminiApiKey(apiKey) {
-  const res = await fetch("/api/admin/api-key", {
+  const res = await fetch(apiUrl("/api/admin/api-key"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -53,7 +60,7 @@ export async function saveGeminiApiKey(apiKey) {
 }
 
 export async function saveOpenAiApiKey(apiKey) {
-  const res = await fetch("/api/admin/openai-key", {
+  const res = await fetch(apiUrl("/api/admin/openai-key"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -65,7 +72,7 @@ export async function saveOpenAiApiKey(apiKey) {
 }
 
 export async function saveQdrantConfig(url, apiKey, collection = "scorpian_patterns") {
-  const res = await fetch("/api/admin/qdrant-config", {
+  const res = await fetch(apiUrl("/api/admin/qdrant-config"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -78,7 +85,7 @@ export async function saveQdrantConfig(url, apiKey, collection = "scorpian_patte
 
 export async function fetchAdminPatterns(side = null) {
   const url = side ? `/api/admin/patterns?side=${encodeURIComponent(side)}` : "/api/admin/patterns";
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     headers: { Authorization: `Bearer ${getStoredToken()}` },
   });
   return parseJsonOrThrow(res);
@@ -90,7 +97,7 @@ export async function uploadReferenceBatch(side, files) {
   for (const file of files) {
     form.append("files", file);
   }
-  const res = await fetch("/api/admin/upload", {
+  const res = await fetch(apiUrl("/api/admin/upload"), {
     method: "POST",
     headers: { Authorization: `Bearer ${getStoredToken()}` },
     body: form,
@@ -99,7 +106,7 @@ export async function uploadReferenceBatch(side, files) {
 }
 
 export async function deleteReferencePattern(patternId) {
-  const res = await fetch(`/api/admin/patterns/${encodeURIComponent(patternId)}`, {
+  const res = await fetch(apiUrl(`/api/admin/patterns/${encodeURIComponent(patternId)}`), {
     method: "DELETE",
     headers: { Authorization: `Bearer ${getStoredToken()}` },
   });
@@ -107,7 +114,7 @@ export async function deleteReferencePattern(patternId) {
 }
 
 export async function moveReferencePatternSide(patternId, side) {
-  const res = await fetch(`/api/admin/patterns/${encodeURIComponent(patternId)}/side`, {
+  const res = await fetch(apiUrl(`/api/admin/patterns/${encodeURIComponent(patternId)}/side`), {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -119,14 +126,14 @@ export async function moveReferencePatternSide(patternId, side) {
 }
 
 export async function fetchLibraryStats() {
-  const res = await fetch("/api/user/library-stats");
+  const res = await fetch(apiUrl("/api/user/library-stats"));
   return parseJsonOrThrow(res);
 }
 
 export async function analyzeUserChart(file) {
   const form = new FormData();
   form.append("file", file);
-  const res = await fetch("/api/user/analyze", {
+  const res = await fetch(apiUrl("/api/user/analyze"), {
     method: "POST",
     body: form,
   });
@@ -134,19 +141,19 @@ export async function analyzeUserChart(file) {
 }
 
 export async function fetchAnalysisHistory() {
-  const res = await fetch("/api/user/history");
+  const res = await fetch(apiUrl("/api/user/history"));
   return parseJsonOrThrow(res);
 }
 
 export async function deleteAnalysisHistoryItem(analysisId) {
-  const res = await fetch(`/api/user/history/${encodeURIComponent(analysisId)}`, {
+  const res = await fetch(apiUrl(`/api/user/history/${encodeURIComponent(analysisId)}`), {
     method: "DELETE",
   });
   return parseJsonOrThrow(res);
 }
 
 export async function clearAnalysisHistory() {
-  const res = await fetch("/api/user/history", {
+  const res = await fetch(apiUrl("/api/user/history"), {
     method: "DELETE",
   });
   return parseJsonOrThrow(res);
