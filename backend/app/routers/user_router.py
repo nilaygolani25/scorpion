@@ -88,7 +88,7 @@ async def analyze_chart(file: UploadFile = File(...)) -> Dict[str, Any]:
     if counts["CALL"] == 0 and counts["PUT"] == 0:
         raise HTTPException(
             status_code=400,
-            detail="Admin library is empty. Please upload CALL and PUT candlestick photos in /admin first.",
+            detail="Model Not Train So Wait..",
         )
 
     orig_name = file.filename or "live_chart.jpg"
